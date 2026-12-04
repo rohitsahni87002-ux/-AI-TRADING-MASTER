@@ -6,6 +6,7 @@ import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -18,77 +19,173 @@ import androidx.compose.ui.unit.sp
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContent { MarketScreen() }
+        setContent { TradingHome() }
     }
 }
 
+private val DarkBg = Color(0xFF101827)
+private val CardBg = Color(0xFF1D293B)
+private val Accent = Color(0xFF38BDF8)
+
 @Composable
-fun MarketScreen() {
+fun TradingHome() {
     var selected by remember { mutableStateOf("NIFTY 50") }
-    val symbols = listOf("NIFTY 50", "SENSEX", "BANK NIFTY")
+
+    val markets = listOf("NIFTY 50", "SENSEX", "BANK NIFTY")
+
+    val tools = listOf(
+        "Live Market Data",
+        "Advanced Price Action",
+        "Market Structure (HH, HL, LH, LL)",
+        "Smart Money Concepts",
+        "Order Blocks & Fair Value Gaps",
+        "Liquidity Scanner",
+        "Supply & Demand Zones",
+        "Wyckoff & Elliott Wave",
+        "Fibonacci & Harmonic Patterns",
+        "Volume Profile & VWAP",
+        "Options Chain & OI Analysis",
+        "Option Greeks Calculator",
+        "Options Strategy Builder",
+        "AI Market Analysis",
+        "Backtesting Engine",
+        "Risk Management",
+        "Paper Trading",
+        "Trading Journal"
+    )
 
     MaterialTheme {
-        Column(
-            Modifier.fillMaxSize()
-                .background(Color(0xFF101827))
-                .padding(16.dp)
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(DarkBg)
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Text(
-                "AI TRADING MASTER",
-                color = Color(0xFF38BDF8),
-                fontSize = 24.sp,
-                fontWeight = FontWeight.Bold
-            )
-            Spacer(Modifier.height(20.dp))
-            Text("INDIA MARKET DATA",
-                color = Color.White, fontSize = 18.sp)
+            item {
+                Text(
+                    "AI TRADING MASTER",
+                    color = Accent,
+                    fontSize = 25.sp,
+                    fontWeight = FontWeight.Bold
+                )
+                Text(
+                    "Your Personal Trading Terminal",
+                    color = Color.LightGray,
+                    fontSize = 13.sp
+                )
+            }
 
-            Spacer(Modifier.height(12.dp))
-
-            symbols.forEach { symbol ->
-                Button(
-                    onClick = { selected = symbol },
-                    modifier = Modifier.fillMaxWidth()
-                        .padding(vertical = 4.dp)
+            item {
+                Text(
+                    "MARKET OVERVIEW",
+                    color = Color.White,
+                    fontSize = 19.sp,
+                    fontWeight = FontWeight.Bold
+                )
+                Card(
+                    colors = CardDefaults.cardColors(
+                        containerColor = CardBg
+                    ),
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(14.dp)
                 ) {
-                    Text(symbol)
+                    Column(Modifier.padding(16.dp)) {
+                        Text("INDIA MARKET", color = Accent)
+                        Spacer(Modifier.height(8.dp))
+                        Text(
+                            "Select Market",
+                            color = Color.White,
+                            fontSize = 22.sp
+                        )
+                        Text(
+                            "Live data connection pending",
+                            color = Color.Yellow
+                        )
+                    }
                 }
             }
 
-            Spacer(Modifier.height(16.dp))
+            item {
+                Text(
+                    "INDIA MARKET DATA",
+                    color = Color.White,
+                    fontSize = 19.sp,
+                    fontWeight = FontWeight.Bold
+                )
+            }
 
-            Card(
-                colors = CardDefaults.cardColors(
-                    containerColor = Color(0xFF1D293B)
-                ),
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(14.dp)
-            ) {
-                Column(Modifier.padding(18.dp)) {
-                    Text(selected, color = Color(0xFF38BDF8))
-                    Spacer(Modifier.height(10.dp))
-                    Text(
-                        "Demo Mode — No Live Price",
-                        color = Color.White,
-                        fontSize = 20.sp
+            items(markets) { market ->
+                Button(
+                    onClick = { selected = market },
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = if (selected == market)
+                            Color(0xFF6B4EAA) else CardBg
                     )
-                    Text(
-                        "Live data connection pending",
-                        color = Color.LightGray
-                    )
+                ) {
+                    Text(market)
                 }
             }
 
-            Spacer(Modifier.height(16.dp))
-            Text(
-                "Data status: DEMO",
-                color = Color.Yellow
-            )
-            Text(
-                "This screen does not provide trading signals.",
-                color = Color.LightGray,
-                fontSize = 12.sp
-            )
+            item {
+                Card(
+                    colors = CardDefaults.cardColors(
+                        containerColor = CardBg
+                    ),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(Modifier.padding(16.dp)) {
+                        Text(selected, color = Accent)
+                        Spacer(Modifier.height(8.dp))
+                        Text(
+                            "Demo Mode — No Live Price",
+                            color = Color.White,
+                            fontSize = 19.sp
+                        )
+                        Text(
+                            "Live data connection pending",
+                            color = Color.LightGray
+                        )
+                        Spacer(Modifier.height(8.dp))
+                        Text(
+                            "Data Status: DEMO",
+                            color = Color.Yellow
+                        )
+                    }
+                }
+            }
+
+            item {
+                Text(
+                    "ANALYSIS TOOLS",
+                    color = Color.White,
+                    fontSize = 19.sp,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+
+            items(tools) { tool ->
+                Card(
+                    colors = CardDefaults.cardColors(
+                        containerColor = CardBg
+                    ),
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(12.dp)
+                ) {
+                    Row(
+                        modifier = Modifier.padding(16.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Text(
+                            tool,
+                            color = Color.White,
+                            modifier = Modifier.weight(1f)
+                        )
+                        Text("›", color = Accent, fontSize = 22.sp)
+                    }
+                }
+            }
         }
     }
 }
