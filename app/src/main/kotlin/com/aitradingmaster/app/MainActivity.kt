@@ -8,8 +8,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -19,137 +18,77 @@ import androidx.compose.ui.unit.sp
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContent {
-            TradingDashboard()
-        }
+        setContent { MarketScreen() }
     }
 }
 
-private val DarkBg = Color(0xFF101827)
-private val CardBg = Color(0xFF1D293B)
-private val Accent = Color(0xFF38BDF8)
-private val Green = Color(0xFF22C55E)
-
 @Composable
-fun TradingDashboard() {
+fun MarketScreen() {
+    var selected by remember { mutableStateOf("NIFTY 50") }
+    val symbols = listOf("NIFTY 50", "SENSEX", "BANK NIFTY")
+
     MaterialTheme {
         Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(DarkBg)
+            Modifier.fillMaxSize()
+                .background(Color(0xFF101827))
                 .padding(16.dp)
         ) {
             Text(
                 "AI TRADING MASTER",
-                color = Accent,
+                color = Color(0xFF38BDF8),
                 fontSize = 24.sp,
                 fontWeight = FontWeight.Bold
             )
+            Spacer(Modifier.height(20.dp))
+            Text("INDIA MARKET DATA",
+                color = Color.White, fontSize = 18.sp)
 
-            Text(
-                "Your Personal Trading Terminal",
-                color = Color.LightGray,
-                fontSize = 13.sp
-            )
+            Spacer(Modifier.height(12.dp))
 
-            Spacer(modifier = Modifier.height(20.dp))
-
-            Text(
-                "MARKET OVERVIEW",
-                color = Color.White,
-                fontWeight = FontWeight.Bold
-            )
-
-            Spacer(modifier = Modifier.height(10.dp))
-
-            MarketCard("GLOBAL MARKET", "Select Market", "Waiting for data")
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            Text(
-                "ANALYSIS TOOLS",
-                color = Color.White,
-                fontWeight = FontWeight.Bold
-            )
-
-            Spacer(modifier = Modifier.height(10.dp))
-
-            LazyColumn(
-                verticalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                val tools = listOf(
-                    "Live Market Data",
-                    "Advanced Price Action",
-                    "Market Structure (HH, HL, LH, LL)",
-                    "Smart Money Concepts",
-                    "Order Blocks & Fair Value Gaps",
-                    "Liquidity Scanner",
-                    "Supply & Demand Zones",
-                    "Wyckoff & Elliott Wave",
-                    "Fibonacci & Harmonic Patterns",
-                    "Volume Profile & VWAP",
-                    "Options Chain & OI Analysis",
-                    "Option Greeks Calculator",
-                    "Options Strategy Builder",
-                    "AI Market Analysis",
-                    "Backtesting Engine",
-                    "Risk Management",
-                    "Paper Trading",
-                    "Trading Journal"
-                )
-
-                items(tools.size) { index ->
-                    ToolCard(tools[index])
+            symbols.forEach { symbol ->
+                Button(
+                    onClick = { selected = symbol },
+                    modifier = Modifier.fillMaxWidth()
+                        .padding(vertical = 4.dp)
+                ) {
+                    Text(symbol)
                 }
             }
-        }
-    }
-}
 
-@Composable
-fun MarketCard(
-    title: String,
-    subtitle: String,
-    status: String
-) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = CardBg),
-        shape = RoundedCornerShape(14.dp)
-    ) {
-        Column(modifier = Modifier.padding(16.dp)) {
-            Text(title, color = Accent, fontSize = 12.sp)
-            Spacer(modifier = Modifier.height(8.dp))
-            Text(
-                subtitle,
-                color = Color.White,
-                fontSize = 20.sp,
-                fontWeight = FontWeight.Bold
-            )
-            Text(status, color = Green, fontSize = 12.sp)
-        }
-    }
-}
+            Spacer(Modifier.height(16.dp))
 
-@Composable
-fun ToolCard(name: String) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = CardBg),
-        shape = RoundedCornerShape(12.dp)
-    ) {
-        Row(
-            modifier = Modifier.padding(16.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
+            Card(
+                colors = CardDefaults.cardColors(
+                    containerColor = Color(0xFF1D293B)
+                ),
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(14.dp)
+            ) {
+                Column(Modifier.padding(18.dp)) {
+                    Text(selected, color = Color(0xFF38BDF8))
+                    Spacer(Modifier.height(10.dp))
+                    Text(
+                        "Demo Mode — No Live Price",
+                        color = Color.White,
+                        fontSize = 20.sp
+                    )
+                    Text(
+                        "Live data connection pending",
+                        color = Color.LightGray
+                    )
+                }
+            }
+
+            Spacer(Modifier.height(16.dp))
             Text(
-                name,
-                color = Color.White,
-                fontSize = 14.sp,
-                fontWeight = FontWeight.Medium,
-                modifier = Modifier.weight(1f)
+                "Data status: DEMO",
+                color = Color.Yellow
             )
-            Text("›", color = Accent, fontSize = 25.sp)
+            Text(
+                "This screen does not provide trading signals.",
+                color = Color.LightGray,
+                fontSize = 12.sp
+            )
         }
     }
 }
